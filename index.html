@@ -1,0 +1,870 @@
+<!doctype html><html lang="ko"><head><meta name="ft-build" content="eaf0d3e1c7e359d6198f11dac7b1e52c6324d995d35a71f0b237c41e1d2c8c5c"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><style>[data-do=titleLogin],[data-do=account],[data-do=ranking],[data-do=linkPurchase],[data-cloud=login],.cloudSettings{display:none!important}body:has(.cover)::after{content:"STAGING · 게스트 전용";position:fixed;z-index:99999;top:max(5px,env(safe-area-inset-top));left:8px;font:600 12px system-ui;color:#fff;background:#753b16;padding:4px 8px;border-radius:5px;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>[Staging] Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff;
+  color: #171717;
+  text-align: center;
+  font:
+    600 18px/1.5 system-ui,
+    sans-serif;
+  user-select: none;
+  touch-action: none;
+}
+#boot .studioMark {
+  position: relative;
+  width: min(70vw, 74vh, 496px);
+  aspect-ratio: 1950/553;
+}
+.studioMark > i {
+  position: absolute;
+  inset: 0;
+  background: var(--studio-logo) center/contain no-repeat;
+}
+.studioSymbol {
+  clip-path: inset(0 69.2% 0 0);
+  transform-origin: 15.3% 94%;
+}
+.studioTop {
+  clip-path: inset(0 0 41% 30.8%);
+}
+.studioBase {
+  clip-path: inset(59% 0 0 30.8%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studioMark > i {
+    will-change: transform, opacity;
+  }
+  .studioMark {
+    animation: studioHold 1.55s both;
+  }
+  .studioSymbol {
+    animation: studioHop 0.72s cubic-bezier(0.23, 0.64, 0.3, 1) both;
+  }
+  .studioTop,
+  .studioBase {
+    animation: studioSlide 0.49s cubic-bezier(0.18, 0.76, 0.24, 1) both;
+  }
+  .studioTop {
+    animation-delay: 0.33s;
+  }
+  .studioBase {
+    animation-delay: 0.46s;
+  }
+  @keyframes studioHold {
+    0% {
+      opacity: 0;
+    }
+    9%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes studioHop {
+    0% {
+      transform: translateY(-28%) scale(0.65) rotate(-13deg);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    43% {
+      transform: scale(1.045, 0.92);
+    }
+    67% {
+      transform: translateY(-6%) scale(0.985, 1.035) rotate(3deg);
+    }
+    85% {
+      transform: scale(1.01, 0.99);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes studioSlide {
+    0% {
+      transform: translateX(9%);
+      opacity: 0;
+    }
+    74% {
+      transform: translateX(-0.5%);
+      opacity: 1;
+    }
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+
+#boot .studioScreen, #boot .loadingTitle {
+  position: absolute;
+  inset: 0;
+}
+#boot .studioScreen {
+  display: grid;
+  place-items: center;
+  background: white;
+  animation: studioExit .24s ease-out 1.55s forwards;
+}
+@keyframes studioExit {
+  to { opacity: 0; visibility: hidden; }
+}
+#boot .loadingPanel {
+  box-sizing: border-box;
+  position: absolute;
+  bottom: max(8%, calc(env(safe-area-inset-bottom, 0px) + 14px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(600px, 91vw);
+  padding: 20px clamp(15px, 4vw, 38px) 16px;
+  border-radius: 24px;
+  background: linear-gradient(#07456df2, #04294cec);
+  box-shadow: inset 0 2px #ffffff4a, 0 5px 0 #04233ac9, 0 10px 22px #00234455;
+  border: 2px solid #a1edff;
+  color: white;
+  font: 650 clamp(15px, 1.55vw, 19px)/1.5 system-ui, sans-serif;
+}
+.loadingTip {
+  min-height: 3em;
+  display: grid;
+  align-content: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.loadingTip:lang(ko) {
+  word-break: keep-all;
+}
+.loadingLabel {
+  display: block;
+  color: #a3eeff;
+  font-size: .83em;
+}
+.loadingTrack {
+  height: 8px;
+  margin: 14px 0 9px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #011b35;
+  box-shadow: 0 1px #ffffff35;
+}
+.loadingTrack::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 40%;
+  border-radius: inherit;
+  background: linear-gradient(#ffed91, #ffae1c);
+  animation: titleSweep 1.55s ease-in-out infinite alternate;
+}
+@keyframes titleSweep {
+  to { transform: translateX(150%); }
+}
+@media (max-width: 540px) {
+  .loadingTip { min-height: 4.5em; }
+}
+@media (max-height: 420px) {
+  #boot .loadingPanel {
+    bottom: max(5%, env(safe-area-inset-bottom, 0px));
+    padding: 9px 14px;
+    font-size: 14px;
+    border-radius: 17px;
+  }
+  .loadingTrack { margin: 7px 0 4px; height: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #boot .studioScreen { display: none; }
+  .loadingTrack::after { animation: none; width: 100%; }
+}
+:is(#layer .cover, #boot .loadingTitle) {
+  background-color: #1188cb;
+  background-image: linear-gradient(transparent 65%, #03234524 80%, #03244391 100%), var(--harbor, linear-gradient(#42c0ff, #076997));
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  isolation: isolate;
+}
+.brandTitle {
+  background: var(--wordmark) center / contain no-repeat;
+  position: absolute;
+  width: min(42vw, 78vh);
+  aspect-ratio: 734/302;
+  top: 23%;
+  left: 52.6%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 6px 4px #002d5f45);
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+@media (min-aspect-ratio: 19/10) {
+
+  :is(#layer .cover, #boot .loadingTitle) {
+    background-position: center 46%;
+  }
+  .brandTitle {
+    top: 21%;
+  }
+}
+@media (max-aspect-ratio: 8/5) {
+
+  :is(#layer .cover, #boot .loadingTitle) {
+    background: linear-gradient(#087da9 45%, #00547a 78%, #033156);
+  }
+
+  :is(#layer .cover, #boot .loadingTitle)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 56.3vw;
+    background: var(--harbor, linear-gradient(#42c0ff, #076997)) center / cover;
+    mask-image: linear-gradient(#000 84%, transparent);
+  }
+  .brandTitle {
+    top: 12.7vw;
+    width: 41vw;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+
+  :is(#layer .cover, #boot .loadingTitle)::before {
+    top: calc(38% - 21.4vw);
+    mask-image: linear-gradient(transparent, #000 11%, #000 84%, transparent);
+  }
+
+  :is(#layer .cover, #boot .loadingTitle) {
+    background: linear-gradient(#228ffc 25%, #14a7c4 56%, #003156 99%);
+  }
+  .brandTitle {
+    top: 16%;
+    width: 49vw;
+    left: 55%;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+
+  :is(#layer .cover, #boot .loadingTitle) {
+    background:
+      linear-gradient(transparent 62%, #002d577a 100%),
+      var(--harbor-portrait, linear-gradient(#42c0ff, #076997)) 50% 56% / cover;
+  }
+
+  :is(#layer .cover, #boot .loadingTitle)::before {
+    display: none;
+  }
+  .brandTitle {
+    top: max(16%, calc(var(--cutout-top, env(safe-area-inset-top, 0px)) + min(17.3vw, 11.1vh) + 10px));
+    width: min(84vw, 54vh);
+    left: 52%;
+  }
+}
+:root{--wordmark:url(./assets/0fb0034760408925b6424d7fc905ce01cf0e21519bb89bacab9fb5f301193e95.svg)}:root{--studio-logo:url(./assets/36adbb8c9a06f8744bd4b9997c7bb5cd334985090e0062a4772ec6044701d9de.png)}:root{--harbor-portrait:url(./assets/800e0b4867b8e350bd2332d91cb43efc2c7c2f98af62db4f5acff8dddff32fd8.webp)}:root{--harbor:url(./assets/b5ae207c583fa6c9090fdefe348ac3627372d59aeff6541d6008d0406e70debd.webp)}</style></head><body>
+<div id="boot" role="status">
+  <div class="loadingTitle">
+    <div class="brandTitle" role="img" aria-label="Factory Tycoon"></div>
+    <div class="loadingPanel">
+      <div class="loadingTip"></div>
+      <div class="loadingTrack" aria-hidden="true"></div>
+      <span class="loadingLabel"></span>
+    </div>
+  </div>
+  <div class="studioScreen"><div class="studioMark" role="img" aria-label="Burger Monster"><i class="studioSymbol"></i><i class="studioTop"></i><i class="studioBase"></i></div></div>
+</div><script>// This runs from the first chunk of HTML, before the game bundle is available.
+(() => {
+  const boot = document.getElementById('boot')
+  if (/^#wiki(?:\/|$)/.test(location.hash)) {
+    boot.remove()
+    return
+  }
+  let language = 0
+  try {
+    const saved = Number(localStorage.getItem('ft-staging-v1:ft.lang'))
+    if ([1, 2, 3].includes(saved)) language = saved
+  } catch { /* Storage may be unavailable on the title screen. */ }
+  boot.lang = ['ko', 'en', 'ja', 'zh-Hans'][language]
+  const tips = [
+    ['생산이나 건설이 30초 남았을 때 번개를 누르면 무료로 끝낼 수 있어요.',
+      'Tap the lightning bolt in the last 30 seconds to finish production or construction for free.',
+      '生産や建設の残り時間が30秒以内なら、稲妻をタップして無料で完了できます。',
+      '生产或建造剩余时间不超过30秒时，点击闪电即可免费完成。'],
+    ['원하는 땅에 동전 표지판이 보이나요? 눌러 보면 땅값과 부족한 금액을 알 수 있어요.',
+      'Tap a coin sign to check the price of a plot and see how much more you need.',
+      '土地のコイン看板をタップすると、価格と足りない金額がわかります。',
+      '点击地块上的金币标牌，就能看到地价和还差多少钱。'],
+    ['왼쪽 위 회사 이름을 눌러 보세요. 내 정보에서 자재 상자를 열 수 있어요.',
+      'Tap your company name in the top left to open material boxes in your inventory.',
+      '左上の会社名をタップすると、所持品から資材箱を開けます。',
+      '点击左上角的公司名称，就能在物品栏中打开建材箱。'],
+    ['일일 미션을 누르면 그 일을 바로 시작할 수 있는 곳으로 이동해요.',
+      'Tap a daily mission to go straight to where you can work on it.',
+      'デイリーミッションをタップすると、挑戦できる場所へ移動します。',
+      '点击每日任务，即可前往对应的地点。'],
+    ['상점 간판 옆에서 반짝이는 보석을 찾아보세요. 매일 하나씩 무료로 받을 수 있어요.',
+      'Look for the sparkle beside the shop sign. You can claim one free gem each day.',
+      'ショップの看板の横に光る宝石を見つけましょう。毎日1個無料でもらえます。',
+      '找找商店招牌旁闪闪发光的宝石，每天可以免费领取一颗。'],
+    ['철도역으로 보낸 짐은 어디로 갈까요? 열차 보기에서 크레인이 화차에 싣는 모습을 볼 수 있어요.',
+      'Where does your rail cargo go? Watch the train to see the crane load each wagon.',
+      '駅に届けた荷物はどこへ？ 列車を見ると、クレーンが貨車に積み込む様子が見られます。',
+      '送到车站的货物去哪儿了？查看列车，就能看到起重机把货物装上车厢。'],
+  ]
+  const label = boot.querySelector('.loadingLabel')
+  const line = boot.querySelector('.loadingTip')
+  label.textContent = ['공장을 준비하고 있어요', 'Getting your factory ready', '工場を準備しています', '正在准备工厂'][language]
+  let index = Math.floor(Math.random() * tips.length)
+  function show() {
+    line.textContent = tips[index][language]
+    index = (index + 1) % tips.length
+  }
+  show()
+  let timer
+  function schedule() {
+    clearTimeout(timer)
+    if (!document.hidden) timer = setTimeout(() => {
+      show()
+      schedule()
+    }, 7000)
+  }
+  document.addEventListener('visibilitychange', schedule)
+  timer = setTimeout(schedule, 1800)
+  boot.addEventListener('loadingDone', () => {
+    clearTimeout(timer)
+    document.removeEventListener('visibilitychange', schedule)
+  }, { once: true })
+})()
+</script>
+<main id="game"><div id="scene"></div><div id="markers"></div><div id="layer"></div><div id="ranks"></div><div id="toast" role="status"></div></main><script>(async function startWeb(files) {
+  // Before the worker controls a navigation (including HTTP cache restores),
+  // compare the shell before launching any game code. Never reload live play.
+  const page = new URL(location.href)
+  const onlineURL = /^https?:$/.test(page.protocol)
+  const nav = performance.getEntriesByType('navigation')[0]
+  if (page.searchParams.has('__ft_update')) {
+    page.searchParams.delete('__ft_update')
+    history.replaceState(history.state, '', page)
+  } else if (onlineURL && !nav?.workerStart) {
+    const check = new URL('./index.html', page)
+    check.searchParams.set('__ft_check', Date.now().toString(36))
+    try {
+      const response = await fetch(check, { cache: 'no-store', mode: 'same-origin', signal: AbortSignal.timeout(5000) })
+      if (response.ok) {
+        const latest = (await response.text()).match(/<meta name="ft-build" content="([a-f0-9]{64})">/)?.[1]
+        if (latest && latest !== document.querySelector('meta[name="ft-build"]').content) {
+          page.searchParams.set('__ft_update', latest)
+          location.replace(page)
+          return
+        }
+      }
+    } catch { /* Start from the available document offline. */ }
+  }
+  const wiki = /^#wiki(?:\/|$)/.test(location.hash)
+  const entry = wiki ? files.wiki : files.game
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    const sw = navigator.serviceWorker
+    // The first visit and the upgrade from a single-file worker can both start
+    // downloading before this worker takes control. Reuse those HTTP cache entries.
+    sw.addEventListener('controllerchange', async () => {
+      if (document.readyState !== 'complete') {
+        await new Promise(resolve => addEventListener('load', resolve, { once: true }))
+      }
+      const prefix = new URL('./assets/', location.href).href
+      const urls = performance.getEntriesByType('resource')
+        .map(item => item.name).filter(url => url.startsWith(prefix))
+      sw.controller?.postMessage({ type: 'ft-loaded', urls })
+    })
+    sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => {})
+  }
+
+  const failed = () => {
+    const box = document.querySelector('.loadingPanel') || document.body
+    const retry = document.createElement('button')
+    retry.textContent = '↻ Reload'
+    retry.onclick = () => location.reload()
+    box.replaceChildren(retry)
+  }
+  const style = document.createElement('link')
+  if (!wiki) {
+    style.rel = 'stylesheet'
+    style.href = files.styles
+    style.onerror = failed
+    document.head.append(style)
+  }
+  // Classic scripts with async=false fetch concurrently and execute in insertion order.
+  for (const src of [files.packs, entry]) {
+    const script = document.createElement('script')
+    script.async = false
+    script.src = src
+    script.onerror = failed
+    document.head.append(script)
+  }
+})({"packs":"./assets/6114fc43c9b12fb94eb3c19b008b43d4b0577523a81bcce14429ed980f31da5b.js","game":"./assets/3cf3ff6c7328fcc7711b4250e25134bb2d121bb8140e6cdd4f65bfba6691f164.js","wiki":"./assets/cfdb25c541b5dca2a1af6db87aa2cb48c0f7676d3411f13c503ac8525a53d0b3.js","styles":"./assets/7678832ae6a685b6c9dbc5de6c3c268084635c65ad10e0601c5df5e900d127c0.css"})</script></body></html>
+<!--This source code is licensed under Apache-2.0 apart from the protobuf library
+which is licensed under BSD-3-Clause, both licenses given below.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+-------------------------------------------------------------------------------
+
+For tslib.
+
+file: [source code root]/packages/firebase
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+
+------------------------------------------------------------------------------
+
+For Google protobuf source.
+
+file: [source code root]/packages/firestore/src/protos/google/protobuf/any.proto
+
+// Protocol Buffers - Google's data interchange format
+// Copyright 2008 Google Inc.  All rights reserved.
+// https://developers.google.com/protocol-buffers/
+//
+// Redistribution and use in source and binary forms, with or without
+// modification, are permitted provided that the following conditions are
+// met:
+//
+//     * Redistributions of source code must retain the above copyright
+// notice, this list of conditions and the following disclaimer.
+//     * Redistributions in binary form must reproduce the above
+// copyright notice, this list of conditions and the following disclaimer
+// in the documentation and/or other materials provided with the
+// distribution.
+//     * Neither the name of Google Inc. nor the names of its
+// contributors may be used to endorse or promote products derived from
+// this software without specific prior written permission.
+//
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+Copyright 2018 The Jua Project Authors
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*** GeneralUser GS v2.0.3 ***
+***      License v2.0     ***
+
+** License of the complete work **
+You may use GeneralUser GS without restriction for your own music creation,
+private or commercial. This SoundFont bank is provided to the community free of
+charge. Please feel free to use it in your software projects, and to modify the
+SoundFont bank or its packaging to suit your needs.
+
+** License of contained samples **
+GeneralUser GS inherits the usage rights of the samples contained within, all of
+which allow full use in music production, including the ability to make profit
+from musical recordings created with GeneralUser GS.
+
+Many of the samples are original, but some were taken from other banks freely
+(and legally) available on the Internet from various SoundFont websites. Because
+GeneralUser GS originated as a personal project with no intention for
+publication, I cannot be 100% sure where all of the samples originated, although
+I do know that none of them came from commercially published SoundFont packages
+or sample CDs. Regardless, many "free" SoundFonts available on the web may
+indeed contain samples of questionable origin. My understanding of the
+copyrights of all samples is only as good as the information provided by the
+original sources. If you become aware of any restricted samples being used in
+GeneralUser GS, please let me know so I can replace them.
+
+This uncertainty may concern you if you intend to use GeneralUser GS in a
+commercial software product. That being said, I have never received any
+complaint regarding sample ownership since I published the original GeneralUser
+GS back in 2000, and as far as I am aware, neither have any of the companies
+creating commercial software products using GeneralUser GS.
+
+** More info **
+If you plan to feature GeneralUser GS on your own website, please do not link
+directly to my download files. Either link to my website, or provide your own
+local copy instead.
+
+I hope you enjoy GeneralUser GS! This SoundFont bank is the product of many
+years of hard work.
+
+You can find updates to GeneralUser GS and more of my virtual instruments at:
+http://www.schristiancollins.com
+
+I can be reached via the contact page on my website here:
+https://www.schristiancollins.com/contact
+
+Thank you!
+-~Chris
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
