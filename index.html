@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta name="ft-build" content="5c3688214b41eb7bdcbd6c632c0fead60f39f289bbae247d2fdccdc9250d89c5"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><style>[data-do=titleLogin],[data-do=account],[data-do=ranking],[data-do=linkPurchase],[data-cloud=login],.cloudSettings{display:none!important}body:has(.cover)::after{content:"STAGING · 게스트 전용";position:fixed;z-index:99999;top:max(5px,env(safe-area-inset-top));left:8px;font:600 12px system-ui;color:#fff;background:#753b16;padding:4px 8px;border-radius:5px;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>[Staging] Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
+<!doctype html><html lang="ko"><head><meta name="ft-build" content="0b6d74304466f2af26cf4ab3695620e1122de8c5eda51e425da7339da702ecab"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><style>[data-do=titleLogin],[data-do=account],[data-do=ranking],[data-do=linkPurchase],[data-cloud=login],.cloudSettings{display:none!important}body:has(.cover)::after{content:"STAGING · 게스트 전용";position:fixed;z-index:99999;top:max(5px,env(safe-area-inset-top));left:8px;font:600 12px system-ui;color:#fff;background:#753b16;padding:4px 8px;border-radius:5px;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>[Staging] Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
 #boot {
   position: fixed;
   inset: 0;
@@ -330,6 +330,18 @@
   }, { once: true })
 })()
 </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Lift the sidebar artwork's midtones, preserving shadow detail and white highlights. -->
+    <filter id="hudColor" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0 .105 .265 .46 .63 .78 .89 .96 1"/>
+        <feFuncG type="table" tableValues="0 .118 .29 .465 .635 .77 .88 .95 1"/>
+        <feFuncB type="table" tableValues="0 .125 .31 .495 .66 .8 .9 .965 1"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
 <main id="game"><div id="scene"></div><div id="markers"></div><div id="layer"></div><div id="ranks"></div><div id="toast" role="status"></div></main><script>(async function startWeb(files) {
   // Before the worker controls a navigation (including HTTP cache restores),
   // compare the shell before launching any game code. Never reload live play.
@@ -394,7 +406,8 @@
     script.onerror = failed
     document.head.append(script)
   }
-})({"packs":"./assets/a90690b61d270439ec79f4ce54b9a6ac034a3a5dd6cdaaa9138198682ca51c03.js","game":"./assets/fa384c94a4476eb14552d75fb4f0742ed6af45fe7ff6ca6ca9220492c2c0f280.js","wiki":"./assets/cfd2ab762d01217ba34147cbfe3fac2ed65d6ac342cfbf3f0ef60ba33c90c11f.js","styles":"./assets/540c6d08ccbe30ceb068268ee279e0262534e38bef9ca603646315c46b26e1be.css"})</script></body></html>
+})({"packs":"./assets/a90690b61d270439ec79f4ce54b9a6ac034a3a5dd6cdaaa9138198682ca51c03.js","game":"./assets/655734122e16298dbb4e87dccf8146f9415d18505a3816b069bfa3d556640cca.js","wiki":"./assets/378e679dccd7cd1367465c7002c5480f926076b49e3c84610f724f2ae02fab24.js","styles":"./assets/20c6c7d5dfad8f78b7ad4feefc7dd1e8b07362ad798ebd7a4aef962231eb32aa.css"})</script></body></html>
+
 <!--This source code is licensed under Apache-2.0 apart from the protobuf library
 which is licensed under BSD-3-Clause, both licenses given below.
 
