@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta name="ft-build" content="ef14a309e9d8b6527be3e71cc44388c4b60e964ef310c8825bb8c8582c977218"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><style>[data-do=titleLogin],[data-do=account],[data-do=ranking],[data-do=linkPurchase],[data-cloud=login],.cloudSettings{display:none!important}body:has(.cover)::after{content:"STAGING · 게스트 전용";position:fixed;z-index:99999;top:max(5px,env(safe-area-inset-top));left:8px;font:600 12px system-ui;color:#fff;background:#753b16;padding:4px 8px;border-radius:5px;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>[Staging] Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
+<!doctype html><html lang="ko"><head><meta name="ft-build" content="677ff1827376c82c2756a8417714fb6a61867e210564947cff17781627992dec"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><style>[data-do=titleLogin],[data-do=account],[data-do=ranking],[data-do=linkPurchase],[data-cloud=login],.cloudSettings{display:none!important}body:has(.cover)::after{content:"STAGING · 게스트 전용";position:fixed;z-index:99999;top:max(5px,env(safe-area-inset-top));left:8px;font:600 12px system-ui;color:#fff;background:#753b16;padding:4px 8px;border-radius:5px;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>[Staging] Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
 #boot {
   position: fixed;
   inset: 0;
@@ -145,23 +145,29 @@
   box-sizing: border-box;
   height: clamp(12px, 1.2vw, 17px);
   margin-top: 12px;
-  border: 2px solid #062744;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #011b35;
-  box-shadow: 0 1px #ffffff35;
+  display: grid;
+  place-items: center;
 }
 .loadingTrack::after {
   content: '';
   display: block;
-  height: 100%;
-  width: 40%;
-  border-radius: inherit;
-  background: linear-gradient(#ffed91, #ffae1c);
-  animation: titleSweep 1.55s ease-in-out infinite alternate;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  color: rgb(255 255 255 / 24%);
+  background-color: #fff;
+  box-shadow: -36px 0 #fff, -18px 0 #fff, 18px 0 #fff, 36px 0 #fff;
 }
-@keyframes titleSweep {
-  to { transform: translateX(150%); }
+@media (prefers-reduced-motion: no-preference) {
+  .loadingTrack::after { animation: loadingDots 1.5s ease-in-out infinite; }
+}
+/* The element is the middle dot. Only the opacity of each fixed dot changes. */
+@keyframes loadingDots {
+  0%, 100% { background-color: currentColor; box-shadow: -36px 0 #fff, -18px 0, 18px 0, 36px 0; }
+  20% { background-color: currentColor; box-shadow: -36px 0, -18px 0 #fff, 18px 0, 36px 0; }
+  40% { background-color: #fff; box-shadow: -36px 0, -18px 0, 18px 0, 36px 0; }
+  60% { background-color: currentColor; box-shadow: -36px 0, -18px 0, 18px 0 #fff, 36px 0; }
+  80% { background-color: currentColor; box-shadow: -36px 0, -18px 0, 18px 0, 36px 0 #fff; }
 }
 @media (max-height: 420px) {
   #boot .loadingPanel {
@@ -172,7 +178,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   #boot .studioScreen { display: none; }
-  .loadingTrack::after { animation: none; width: 100%; }
 }
 :is(#layer .cover, #boot .loadingTitle) {
   background-color: #1188cb;
@@ -433,7 +438,7 @@
     script.onerror = failed
     document.head.append(script)
   }
-})({"packs":"./assets/0b97ba7955e8065ea4db6a421666e3d71259bcde5d2deb9543d1a440e53db67e.js","game":"./assets/213dcff6c6fc9e1faa3a793e9c7fb87076c1eb3cc4c5df1aa19636a242212f15.js","wiki":"./assets/147b311dd8b91f2dbb0d766ed181a90123b523ffd8e041b10264cb6ea0d3b42c.js","styles":"./assets/78a3a4f3e3dc7345f90fd6ed786e2e3f74fb9da1106feb16edfa887023f690c1.css"})</script></body></html>
+})({"packs":"./assets/0b97ba7955e8065ea4db6a421666e3d71259bcde5d2deb9543d1a440e53db67e.js","game":"./assets/213dcff6c6fc9e1faa3a793e9c7fb87076c1eb3cc4c5df1aa19636a242212f15.js","wiki":"./assets/147b311dd8b91f2dbb0d766ed181a90123b523ffd8e041b10264cb6ea0d3b42c.js","styles":"./assets/1f522f513e5d0673b5423b4fad914e5013351eb47f16999be38c319425196584.css"})</script></body></html>
 
 <!--This source code is licensed under Apache-2.0 apart from the protobuf library
 which is licensed under BSD-3-Clause, both licenses given below.
