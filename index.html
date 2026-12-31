@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta name="ft-build" content="7a21aa6a9cd2a6c0d58b705e1e066298bd26c157de89d9dd556699cb8ecfd2a0"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><style>[data-do=titleLogin],[data-do=account],[data-do=ranking],[data-do=linkPurchase],[data-cloud=login],.cloudSettings{display:none!important}body:has(.cover)::after{content:"STAGING · 게스트 전용";position:fixed;z-index:99999;top:max(5px,env(safe-area-inset-top));left:8px;font:600 12px system-ui;color:#fff;background:#753b16;padding:4px 8px;border-radius:5px;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>[Staging] Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
+<!doctype html><html lang="ko"><head><meta name="ft-build" content="c51099a4e441e18e389bca9f300c4480c2c4f6f961d6b33ee1dce0cf2a3b2d96"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><style>[data-do=titleLogin],[data-do=account],[data-do=ranking],[data-do=linkPurchase],[data-cloud=login],.cloudSettings{display:none!important}body:has(.cover)::after{content:"STAGING · 게스트 전용";position:fixed;z-index:99999;top:max(5px,env(safe-area-inset-top));left:8px;font:600 12px system-ui;color:#fff;background:#753b16;padding:4px 8px;border-radius:5px;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>[Staging] Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
 #boot {
   position: fixed;
   inset: 0;
@@ -132,6 +132,13 @@
   color: white;
   font: 700 clamp(15px, 1.6vw, 21px)/1.4 Jua, system-ui, sans-serif;
   text-shadow: 0 2px 2px #032443, 0 0 6px #032443;
+}
+/* The first tip appears before the main stylesheet has loaded. */
+#boot:lang(zh-Hans) .loadingPanel {
+  font-family: Jua, 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
+}
+#boot:lang(zh-Hant) .loadingPanel {
+  font-family: Jua, 'Microsoft JhengHei UI', 'PingFang TC', 'Noto Sans TC', sans-serif;
 }
 .loadingTip {
   text-wrap: balance;
@@ -287,42 +294,70 @@
     boot.remove()
     return
   }
-  let language = 0
+  // The build writes the languages here and adds their columns below (tools/loading-script.mjs):
+  // nothing can be imported this early.
+  const { languages, startLanguage } = { languages: [{"code":"ko","device":"^ko\\b"},{"code":"en","device":"^en\\b"},{"code":"ja","device":"^ja\\b"},{"code":"zh-Hans","device":"^zh\\b"},{"code":"zh-Hant","device":"^zh-(hant|tw|hk|mo)\\b"}], startLanguage: function startLanguage(list, store, tag) {
   try {
-    const saved = Number(localStorage.getItem('ft-staging-v1:ft.lang'))
-    if ([1, 2, 3].includes(saved)) language = saved
-  } catch { /* Storage may be unavailable on the title screen. */ }
-  boot.lang = ['ko', 'en', 'ja', 'zh-Hans'][language]
+    const saved = store().getItem('ft.lang')
+    if (saved != null) return list[+saved] ? +saved : 0
+    if (store().getItem('ft.account')) return 0
+    // Any generation of the save counts. SaveStore removes v1 at start.
+    for (let i = 0; i < store().length; i++) if (/^factory-tycoon\.(?!v1(\.|$))/.test(store().key(i))) return 0
+  } catch { /* No storage, so no company either. */ }
+  let at = list.findIndex(l => l.code === 'en')
+  list.forEach((l, i) => { if (new RegExp(l.device, 'i').test(tag ?? '')) at = i })
+  return at
+} }
+  const language = startLanguage(languages, () => (function stageStorage(store) {
+  const prefix='ft-staging-v1:'
+  const keys=()=>Object.keys(store).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length))
+  return {
+    get length(){return keys().length},
+    key:i=>keys()[i]??null,
+    getItem:k=>k==='ft.account'?null:store.getItem(prefix+k),
+    setItem:(k,v)=>{if(k!=='ft.account')store.setItem(prefix+k,v)},
+    removeItem:k=>store.removeItem(prefix+k)
+  }
+})(window.localStorage), navigator.language)
+  boot.lang = languages[language].code
+  // The update gate can open before the first render sets the page language.
+  document.documentElement.lang = boot.lang
   const tips = [
     ['생산이나 건설이 30초 남았을 때 번개를 누르면 무료로 끝낼 수 있어요.',
       'Tap the lightning bolt in the last 30 seconds to finish production or construction for free.',
       '生産や建設の残り時間が30秒以内なら、稲妻をタップして無料で完了できます。',
-      '生产或建造剩余时间不超过30秒时，点击闪电即可免费完成。'],
+      '生产或建造剩余时间不超过30秒时，点击闪电即可免费完成。',
+      '生產或建造剩下30秒時，按下閃電就能免費完成。'],
     ['원하는 땅에 동전 표지판이 보이나요? 눌러 보면 땅값과 부족한 금액을 알 수 있어요.',
       'Tap a coin sign to check the price of a plot and see how much more you need.',
       '土地のコイン看板をタップすると、価格と足りない金額がわかります。',
-      '点击地块上的金币标牌，就能看到地价和还差多少钱。'],
+      '点击地块上的金币标牌，就能看到地价和还差多少钱。',
+      '想要的土地上有金幣告示牌嗎？點一下就知道地價和還差多少錢。'],
     ['메뉴에서 인벤토리를 열면 자재와 상자, 사용권을 볼 수 있어요.',
       'Open Inventory in the menu to see materials, boxes and tickets.',
       'メニューの持ち物で資材や箱、チケットを確認できます。',
-      '打开菜单中的背包，即可查看建材、箱子和使用券。'],
+      '打开菜单中的背包，即可查看建材、箱子和使用券。',
+      '從選單打開背包，就能查看建材、箱子和使用券。'],
     ['일일 미션을 누르면 그 일을 바로 시작할 수 있는 곳으로 이동해요.',
       'Tap a daily mission to go straight to where you can work on it.',
       'デイリーミッションをタップすると、挑戦できる場所へ移動します。',
-      '点击每日任务，即可前往对应的地点。'],
+      '点击每日任务，即可前往对应的地点。',
+      '點選每日任務，就會直接帶你到能進行那項任務的地方。'],
     ['상점 간판 옆에서 반짝이는 보석을 찾아보세요. 매일 하나씩 무료로 받을 수 있어요.',
       'Look for the sparkle beside the shop sign. You can claim one free gem each day.',
       'ショップの看板の横に光る宝石を見つけましょう。毎日1個無料でもらえます。',
-      '找找商店招牌旁闪闪发光的宝石，每天可以免费领取一颗。'],
+      '找找商店招牌旁闪闪发光的宝石，每天可以免费领取一颗。',
+      '找找商店招牌旁邊閃閃發亮的寶石吧，每天都能免費領取一顆。'],
     ['철도역으로 보낸 짐은 어디로 갈까요? 열차 보기에서 크레인이 화차에 싣는 모습을 볼 수 있어요.',
       'Where does your rail cargo go? Watch the train to see the crane load each wagon.',
       '駅に届けた荷物はどこへ？ 列車を見ると、クレーンが貨車に積み込む様子が見られます。',
-      '送到车站的货物去哪儿了？查看列车，就能看到起重机把货物装上车厢。'],
+      '送到车站的货物去哪儿了？查看列车，就能看到起重机把货物装上车厢。',
+      '送到車站的貨物去哪裡了呢？按下查看列車，就能看到起重機把貨物裝上貨車車廂。'],
   ]
   // The boot script runs before the bundled UI. Visits use the same localized pool.
   window.factoryLoadingTips = tips
   const line = boot.querySelector('.loadingTip')
-  boot.setAttribute('aria-label', ['공장을 준비하고 있어요', 'Getting your factory ready', '工場を準備しています', '正在准备工厂'][language])
+  boot.setAttribute('aria-label', ['공장을 준비하고 있어요', 'Getting your factory ready', '工場を準備しています', '正在准备工厂', '正在準備工廠'][language])
   let index = Math.floor(Math.random() * tips.length)
   function show() {
     line.textContent = tips[index][language]
@@ -437,7 +472,7 @@
     script.onerror = failed
     document.head.append(script)
   }
-})({"packs":"./assets/816a8ce4f96f7fc5fe3d124fbcacc480c70b7af24ce49fb4e64788496413f358.js","game":"./assets/0e2512c7a52a0f45ebcc2bdf6a1358c069ece40b59f59a4f0c10f7602044cba8.js","wiki":"./assets/4467119d40b47ce8c5bb4f0ba400c89d58ad63cae0bacb2599ac7d94fbcaf8ba.js","styles":"./assets/5696ea2db99b906da26265920caac1e1fd34185c6742d64b74dcf6bfd0947e89.css"})</script></body></html>
+})({"packs":"./assets/816a8ce4f96f7fc5fe3d124fbcacc480c70b7af24ce49fb4e64788496413f358.js","game":"./assets/b85383d98b8581a42f1663819cda62560429af11d35c2d923b0881820a2dbd47.js","wiki":"./assets/be9048ca3cfd4ae07e5ff45c961c8bc4d4e91965fcd3303a482d15357edef8d0.js","styles":"./assets/89ec647b5f9f045df2265f3c9a8bdfccb796ea32798d488326a97d64db9db5cb.css"})</script></body></html>
 
 <!--This source code is licensed under Apache-2.0 apart from the protobuf library
 which is licensed under BSD-3-Clause, both licenses given below.
