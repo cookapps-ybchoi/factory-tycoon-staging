@@ -5,7 +5,7 @@ const ASSETS = 'ft-assets-' + ROOT
 const documents = [ROOT, ROOT + 'index.html', ROOT + 'Factory-Tycoon.html']
 function assetURL(url) {
   return url.startsWith(ROOT) &&
-    /^assets\/[a-f0-9]{64}\.(js|css|webp|png|jpg|svg|mp3|ttf|woff2)$/.test(url.slice(ROOT.length))
+    /^assets\/[a-f0-9]{64}\.(js|css|webp|png|jpg|svg|mp3|mp4|ttf|woff2)$/.test(url.slice(ROOT.length))
 }
 // GitHub Pages can serve the bare URL from a different edge cache entry than
 // a versioned URL. Only the document gets a fresh lookup. Keep its ETag so
